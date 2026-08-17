@@ -10,10 +10,6 @@ export const revalidate = 0;
 export default async function MomentsPage() {
   const supabase = await createClient();
 
-  // =========================================================
-  // LOAD MOMENTS
-  // =========================================================
-
   const {
     data: moments,
     error,
@@ -50,18 +46,7 @@ export default async function MomentsPage() {
   return (
     <main className="min-h-screen bg-zinc-950 text-white">
 
-      {/* =====================================================
-          GLOBAL HEADER
-      ===================================================== */}
-
       <SiteHeader />
-
-
-      {/* =====================================================
-          PAGE HERO
-          
-          SiteHeader is fixed, so extra top padding is required.
-      ===================================================== */}
 
       <section
         className="
@@ -90,7 +75,6 @@ export default async function MomentsPage() {
             The Memories
           </p>
 
-
           <h1
             className="
               mt-3
@@ -102,7 +86,6 @@ export default async function MomentsPage() {
           >
             Moment of the Day
           </h1>
-
 
           <p
             className="
@@ -121,18 +104,9 @@ export default async function MomentsPage() {
 
       </section>
 
-
-      {/* =====================================================
-          MOMENTS GRID
-      ===================================================== */}
-
       <section className="px-6 py-16 md:py-20">
 
         <div className="mx-auto max-w-7xl">
-
-          {/* =================================================
-              DATABASE ERROR
-          ================================================= */}
 
           {error ? (
 
@@ -157,7 +131,6 @@ export default async function MomentsPage() {
                 Unable to load moments.
               </p>
 
-
               <p className="mt-2 text-xs text-red-500">
                 Please try again later.
               </p>
@@ -165,10 +138,6 @@ export default async function MomentsPage() {
             </div>
 
           ) : !moments || moments.length === 0 ? (
-
-            /* =================================================
-               EMPTY STATE
-            ================================================= */
 
             <div
               className="
@@ -191,7 +160,6 @@ export default async function MomentsPage() {
                 No moments available yet.
               </p>
 
-
               <p className="mt-2 text-sm text-zinc-600">
                 Check back soon for more memories.
               </p>
@@ -199,10 +167,6 @@ export default async function MomentsPage() {
             </div>
 
           ) : (
-
-            /* =================================================
-               MOMENTS
-            ================================================= */
 
             <div
               className="
@@ -229,10 +193,6 @@ export default async function MomentsPage() {
                     hover:border-amber-400
                   "
                 >
-
-                  {/* =========================================
-                      IMAGE
-                  ========================================= */}
 
                   <div
                     className="
@@ -289,11 +249,6 @@ export default async function MomentsPage() {
 
                     )}
 
-
-                    {/* =======================================
-                        FEATURED BADGE
-                    ======================================= */}
-
                     {moment.is_featured && (
 
                       <div
@@ -319,16 +274,9 @@ export default async function MomentsPage() {
 
                   </div>
 
-
-                  {/* =========================================
-                      CONTENT
-                  ========================================= */}
-
                   <div className="p-6">
 
-                    {/* TEAM */}
-
-                    {moment.teams?.name && (
+                    {moment.teams?.[0]?.name && (
 
                       <p
                         className="
@@ -339,13 +287,10 @@ export default async function MomentsPage() {
                           text-amber-400
                         "
                       >
-                        {moment.teams.name}
+                        {moment.teams[0].name}
                       </p>
 
                     )}
-
-
-                    {/* TITLE */}
 
                     <h2
                       className="
@@ -358,9 +303,6 @@ export default async function MomentsPage() {
                       {moment.title ||
                         "Moment of the Day"}
                     </h2>
-
-
-                    {/* PLAYER */}
 
                     {moment.player_name && (
 
@@ -377,9 +319,6 @@ export default async function MomentsPage() {
 
                     )}
 
-
-                    {/* DESCRIPTION */}
-
                     {moment.description && (
 
                       <p
@@ -395,9 +334,6 @@ export default async function MomentsPage() {
                       </p>
 
                     )}
-
-
-                    {/* DATE */}
 
                     {moment.moment_date && (
 
@@ -441,11 +377,6 @@ export default async function MomentsPage() {
 
       </section>
 
-
-      {/* =====================================================
-          BACK HOME
-      ===================================================== */}
-
       <section
         className="
           border-t
@@ -486,11 +417,6 @@ export default async function MomentsPage() {
         </div>
 
       </section>
-
-
-      {/* =====================================================
-          GLOBAL FOOTER
-      ===================================================== */}
 
       <SiteFooter />
 

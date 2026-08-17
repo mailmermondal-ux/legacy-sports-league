@@ -32,7 +32,7 @@ type Auction = {
 
   teams?: {
     name: string;
-  } | null;
+  }[] | null;
 };
 
 type AuctionForm = {
@@ -150,10 +150,7 @@ export default function AuctionsAdminPage() {
       );
     }
 
-    setAuctions(
-      (auctionData as Auction[]) ?? []
-    );
-
+    setAuctions((auctionData as Auction[]) ?? []);
     setTeams(teamData ?? []);
 
     setLoading(false);
@@ -425,8 +422,6 @@ export default function AuctionsAdminPage() {
         payload
       );
 
-      // UPDATE
-
       if (editingAuction) {
         const {
           error: updateError,
@@ -447,11 +442,7 @@ export default function AuctionsAdminPage() {
         setSuccess(
           "Auction updated successfully."
         );
-      }
-
-      // INSERT
-
-      else {
+      } else {
         const {
           error: insertError,
         } = await supabase
@@ -651,14 +642,9 @@ export default function AuctionsAdminPage() {
 
       <div className="mx-auto max-w-7xl px-6 py-10">
 
-        {/* =================================================
-            HEADER
-        ================================================= */}
-
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
 
           <div>
-
             <p className="text-sm uppercase tracking-[0.3em] text-amber-400">
               Legacy Sports League
             </p>
@@ -671,7 +657,6 @@ export default function AuctionsAdminPage() {
               Manage auction highlights,
               players and winning bids.
             </p>
-
           </div>
 
           <button
@@ -684,14 +669,8 @@ export default function AuctionsAdminPage() {
 
         </div>
 
-        {/* =================================================
-            ERROR
-        ================================================= */}
-
         {error && (
-
           <div className="mt-6 rounded-xl border border-red-700 bg-red-950/70 px-5 py-4 text-sm text-red-200">
-
             <strong>
               Operation failed
             </strong>
@@ -699,40 +678,24 @@ export default function AuctionsAdminPage() {
             <p className="mt-1">
               {error}
             </p>
-
           </div>
-
         )}
 
-        {/* =================================================
-            SUCCESS
-        ================================================= */}
-
         {success && (
-
           <div className="mt-6 rounded-xl border border-emerald-700 bg-emerald-950/60 px-5 py-4 text-sm text-emerald-200">
             {success}
           </div>
-
         )}
 
-        {/* =================================================
-            FORM
-        ================================================= */}
-
         {showForm && (
-
           <form
             onSubmit={handleSubmit}
             className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900 p-6"
           >
 
-            {/* FORM HEADER */}
-
             <div className="flex items-center justify-between">
 
               <div>
-
                 <p className="text-xs uppercase tracking-[0.25em] text-amber-400">
                   {editingAuction
                     ? "Edit"
@@ -744,7 +707,6 @@ export default function AuctionsAdminPage() {
                     ? "Edit Auction"
                     : "Add Auction"}
                 </h2>
-
               </div>
 
               <button
@@ -757,13 +719,7 @@ export default function AuctionsAdminPage() {
 
             </div>
 
-            {/* FORM GRID */}
-
             <div className="mt-8 grid gap-6 md:grid-cols-2">
-
-              {/* ===========================================
-                  IMAGE
-              =========================================== */}
 
               <div className="md:row-span-4">
 
@@ -774,19 +730,15 @@ export default function AuctionsAdminPage() {
                 <div className="mt-2 overflow-hidden rounded-xl border border-zinc-700 bg-zinc-950">
 
                   {imagePreview ? (
-
                     <img
                       src={imagePreview}
                       alt="Auction preview"
                       className="aspect-square w-full object-cover"
                     />
-
                   ) : (
-
                     <div className="flex aspect-square items-center justify-center text-sm text-zinc-600">
                       No image selected
                     </div>
-
                   )}
 
                 </div>
@@ -794,9 +746,7 @@ export default function AuctionsAdminPage() {
                 <input
                   type="file"
                   accept="image/*"
-                  onChange={
-                    handleImageChange
-                  }
+                  onChange={handleImageChange}
                   className="mt-4 block w-full cursor-pointer rounded-lg border border-zinc-700 bg-zinc-950 p-3 text-sm text-zinc-400 file:mr-4 file:rounded-md file:border-0 file:bg-amber-400 file:px-4 file:py-2 file:font-semibold file:text-black"
                 />
 
@@ -808,12 +758,7 @@ export default function AuctionsAdminPage() {
 
               </div>
 
-              {/* ===========================================
-                  TITLE
-              =========================================== */}
-
               <div>
-
                 <label className="text-sm font-medium">
                   Auction Title
                 </label>
@@ -832,15 +777,9 @@ export default function AuctionsAdminPage() {
                   className="mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none focus:border-amber-400"
                   required
                 />
-
               </div>
 
-              {/* ===========================================
-                  SEASON
-              =========================================== */}
-
               <div>
-
                 <label className="text-sm font-medium">
                   Season
                 </label>
@@ -858,15 +797,9 @@ export default function AuctionsAdminPage() {
                   placeholder="Season 3"
                   className="mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none focus:border-amber-400"
                 />
-
               </div>
 
-              {/* ===========================================
-                  AUCTION DATE
-              =========================================== */}
-
               <div>
-
                 <label className="text-sm font-medium">
                   Auction Date
                 </label>
@@ -885,15 +818,9 @@ export default function AuctionsAdminPage() {
                   }
                   className="mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm text-white outline-none focus:border-amber-400"
                 />
-
               </div>
 
-              {/* ===========================================
-                  PLAYER
-              =========================================== */}
-
               <div>
-
                 <label className="text-sm font-medium">
                   Player Name
                 </label>
@@ -913,15 +840,9 @@ export default function AuctionsAdminPage() {
                   placeholder="Player Name"
                   className="mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none focus:border-amber-400"
                 />
-
               </div>
 
-              {/* ===========================================
-                  TEAM
-              =========================================== */}
-
               <div>
-
                 <label className="text-sm font-medium">
                   Team
                 </label>
@@ -946,27 +867,19 @@ export default function AuctionsAdminPage() {
 
                   {teams.map(
                     (team) => (
-
                       <option
                         key={team.id}
                         value={team.id}
                       >
                         {team.name}
                       </option>
-
                     )
                   )}
 
                 </select>
-
               </div>
 
-              {/* ===========================================
-                  BID
-              =========================================== */}
-
               <div>
-
                 <label className="text-sm font-medium">
                   Winning Bid
                 </label>
@@ -997,15 +910,9 @@ export default function AuctionsAdminPage() {
                   />
 
                 </div>
-
               </div>
 
-              {/* ===========================================
-                  DISPLAY ORDER
-              =========================================== */}
-
               <div>
-
                 <label className="text-sm font-medium">
                   Display Order
                 </label>
@@ -1026,12 +933,7 @@ export default function AuctionsAdminPage() {
                   }
                   className="mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none focus:border-amber-400"
                 />
-
               </div>
-
-              {/* ===========================================
-                  DESCRIPTION
-              =========================================== */}
 
               <div className="md:col-span-2">
 
@@ -1057,10 +959,6 @@ export default function AuctionsAdminPage() {
                 />
 
               </div>
-
-              {/* ===========================================
-                  OPTIONS
-              =========================================== */}
 
               <div className="flex flex-wrap gap-6 md:col-span-2">
 
@@ -1112,8 +1010,6 @@ export default function AuctionsAdminPage() {
 
             </div>
 
-            {/* FORM ACTIONS */}
-
             <div className="mt-8 flex gap-3 border-t border-zinc-800 pt-6">
 
               <button
@@ -1140,12 +1036,7 @@ export default function AuctionsAdminPage() {
             </div>
 
           </form>
-
         )}
-
-        {/* =================================================
-            AUCTION LIST
-        ================================================= */}
 
         <div className="mt-8">
 
@@ -1196,8 +1087,6 @@ export default function AuctionsAdminPage() {
 
                     <div className="grid md:grid-cols-[240px_1fr]">
 
-                      {/* IMAGE */}
-
                       <div className="aspect-square bg-zinc-800">
 
                         {auction.player_image_url ? (
@@ -1223,11 +1112,7 @@ export default function AuctionsAdminPage() {
 
                       </div>
 
-                      {/* CONTENT */}
-
                       <div className="p-6">
-
-                        {/* BADGES */}
 
                         <div className="flex flex-wrap items-center gap-2">
 
@@ -1262,49 +1147,37 @@ export default function AuctionsAdminPage() {
 
                         </div>
 
-                        {/* TITLE */}
-
                         <h2 className="mt-4 text-2xl font-bold">
                           {
                             auction.title
                           }
                         </h2>
 
-                        {/* PLAYER / TEAM */}
-
                         <div className="mt-2 flex flex-wrap gap-4 text-sm">
 
                           {auction.player_name && (
-
                             <span className="text-amber-400">
                               {
                                 auction.player_name
                               }
                             </span>
-
                           )}
 
-                          {auction.teams?.name && (
-
+                          {auction.teams?.[0]?.name && (
                             <span className="text-zinc-400">
                               {
-                                auction.teams
-                                  .name
+                                auction.teams[0].name
                               }
                             </span>
-
                           )}
 
                         </div>
-
-                        {/* AUCTION META */}
 
                         <div className="mt-4 flex flex-wrap gap-5 text-sm">
 
                           {auction.season && (
 
                             <div>
-
                               <span className="text-xs uppercase tracking-wider text-zinc-600">
                                 Season
                               </span>
@@ -1314,7 +1187,6 @@ export default function AuctionsAdminPage() {
                                   auction.season
                                 }
                               </p>
-
                             </div>
 
                           )}
@@ -1322,7 +1194,6 @@ export default function AuctionsAdminPage() {
                           {auction.auction_date && (
 
                             <div>
-
                               <span className="text-xs uppercase tracking-wider text-zinc-600">
                                 Auction Date
                               </span>
@@ -1332,7 +1203,6 @@ export default function AuctionsAdminPage() {
                                   auction.auction_date
                                 )}
                               </p>
-
                             </div>
 
                           )}
@@ -1340,7 +1210,6 @@ export default function AuctionsAdminPage() {
                           {auction.bid_amount !== null && (
 
                             <div>
-
                               <span className="text-xs uppercase tracking-wider text-zinc-600">
                                 Winning Bid
                               </span>
@@ -1350,14 +1219,11 @@ export default function AuctionsAdminPage() {
                                   auction.bid_amount
                                 )}
                               </p>
-
                             </div>
 
                           )}
 
                         </div>
-
-                        {/* DESCRIPTION */}
 
                         {auction.description && (
 
@@ -1368,8 +1234,6 @@ export default function AuctionsAdminPage() {
                           </p>
 
                         )}
-
-                        {/* ACTIONS */}
 
                         <div className="mt-6 flex flex-wrap gap-3">
 

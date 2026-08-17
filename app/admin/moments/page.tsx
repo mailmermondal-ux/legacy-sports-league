@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import {
+  useEffect,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 
 import { createClient } from "@/lib/supabase/client";
 
@@ -22,9 +27,10 @@ type Moment = {
   is_active: boolean;
   created_at: string;
   updated_at: string;
+
   teams?: {
     name: string;
-  } | null;
+  }[] | null;
 };
 
 type MomentForm = {
@@ -59,11 +65,17 @@ export default function MomentsPage() {
   const [saving, setSaving] = useState(false);
 
   const [showForm, setShowForm] = useState(false);
-  const [editingMoment, setEditingMoment] = useState<Moment | null>(null);
+  const [editingMoment, setEditingMoment] =
+    useState<Moment | null>(null);
 
-  const [form, setForm] = useState<MomentForm>(emptyForm);
-  const [imageFile, setImageFile] = useState<File | null>(null);
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [form, setForm] =
+    useState<MomentForm>(emptyForm);
+
+  const [imageFile, setImageFile] =
+    useState<File | null>(null);
+
+  const [imagePreview, setImagePreview] =
+    useState<string | null>(null);
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -116,15 +128,24 @@ export default function MomentsPage() {
 
     if (momentsError) {
       console.error(momentsError);
-      setError(`Failed to load moments: ${momentsError.message}`);
+
+      setError(
+        `Failed to load moments: ${momentsError.message}`
+      );
     }
 
     if (teamsError) {
       console.error(teamsError);
-      setError(`Failed to load teams: ${teamsError.message}`);
+
+      setError(
+        `Failed to load teams: ${teamsError.message}`
+      );
     }
 
-    setMoments((momentsData as Moment[]) ?? []);
+    setMoments(
+      (momentsData as Moment[]) ?? []
+    );
+
     setTeams(teamsData ?? []);
 
     setLoading(false);
@@ -159,15 +180,23 @@ export default function MomentsPage() {
       title: moment.title ?? "",
       player_name: moment.player_name ?? "",
       team_id: moment.team_id ?? "",
-      description: moment.description ?? "",
-      moment_date: moment.moment_date ?? "",
-      display_order: String(moment.display_order ?? 1),
-      is_featured: moment.is_featured ?? false,
-      is_active: moment.is_active ?? true,
+      description:
+        moment.description ?? "",
+      moment_date:
+        moment.moment_date ?? "",
+      display_order:
+        String(moment.display_order ?? 1),
+      is_featured:
+        moment.is_featured ?? false,
+      is_active:
+        moment.is_active ?? true,
     });
 
     setImageFile(null);
-    setImagePreview(moment.image_url ?? null);
+
+    setImagePreview(
+      moment.image_url ?? null
+    );
 
     setError("");
     setSuccess("");
@@ -201,27 +230,33 @@ export default function MomentsPage() {
   function handleImageChange(
     event: ChangeEvent<HTMLInputElement>
   ) {
-    const file = event.target.files?.[0];
+    const file =
+      event.target.files?.[0];
 
     if (!file) {
       return;
     }
 
-    // 10 MB limit
     if (file.size > 10 * 1024 * 1024) {
-      setError("Image must be smaller than 10 MB.");
+      setError(
+        "Image must be smaller than 10 MB."
+      );
       return;
     }
 
     if (!file.type.startsWith("image/")) {
-      setError("Please select a valid image file.");
+      setError(
+        "Please select a valid image file."
+      );
       return;
     }
 
     setError("");
     setImageFile(file);
 
-    const previewUrl = URL.createObjectURL(file);
+    const previewUrl =
+      URL.createObjectURL(file);
+
     setImagePreview(previewUrl);
   }
 
@@ -231,20 +266,30 @@ export default function MomentsPage() {
 
   async function uploadImage(file: File) {
     const extension =
-      file.name.split(".").pop()?.toLowerCase() || "jpg";
+      file.name
+        .split(".")
+        .pop()
+        ?.toLowerCase() || "jpg";
 
-    const fileName = `moment-${Date.now()}-${Math.random()
-      .toString(36)
-      .substring(2, 10)}.${extension}`;
+    const fileName =
+      `moment-${Date.now()}-${Math.random()
+        .toString(36)
+        .substring(2, 10)}.${extension}`;
 
-    const filePath = `moments/${fileName}`;
+    const filePath =
+      `moments/${fileName}`;
 
-    const { error: uploadError } = await supabase.storage
-      .from("site-assets")
-      .upload(filePath, file, {
-        cacheControl: "3600",
-        upsert: false,
-      });
+    const { error: uploadError } =
+      await supabase.storage
+        .from("site-assets")
+        .upload(
+          filePath,
+          file,
+          {
+            cacheControl: "3600",
+            upsert: false,
+          }
+        );
 
     if (uploadError) {
       throw new Error(
@@ -254,9 +299,10 @@ export default function MomentsPage() {
 
     const {
       data: { publicUrl },
-    } = supabase.storage
-      .from("site-assets")
-      .getPublicUrl(filePath);
+    } =
+      supabase.storage
+        .from("site-assets")
+        .getPublicUrl(filePath);
 
     return publicUrl;
   }
@@ -276,44 +322,75 @@ export default function MomentsPage() {
 
     try {
       if (!form.title.trim()) {
-        throw new Error("Please enter a moment title.");
+        throw new Error(
+          "Please enter a moment title."
+        );
       }
 
       if (!form.player_name.trim()) {
-        throw new Error("Please enter the player name.");
+        throw new Error(
+          "Please enter the player name."
+        );
       }
 
       if (!form.team_id) {
-        throw new Error("Please select a team.");
+        throw new Error(
+          "Please select a team."
+        );
       }
 
-      let imageUrl = editingMoment?.image_url ?? null;
+      let imageUrl =
+        editingMoment?.image_url ??
+        null;
 
-      // Upload a new image if selected
       if (imageFile) {
-        imageUrl = await uploadImage(imageFile);
+        imageUrl =
+          await uploadImage(imageFile);
       }
 
       const payload = {
-        title: form.title.trim(),
-        player_name: form.player_name.trim(),
-        team_id: form.team_id,
+        title:
+          form.title.trim(),
+
+        player_name:
+          form.player_name.trim(),
+
+        team_id:
+          form.team_id,
+
         description:
-          form.description.trim() || null,
-        image_url: imageUrl,
+          form.description.trim() ||
+          null,
+
+        image_url:
+          imageUrl,
+
         moment_date:
           form.moment_date || null,
+
         display_order:
-          Number.parseInt(form.display_order, 10) || 1,
-        is_featured: form.is_featured,
-        is_active: form.is_active,
+          Number.parseInt(
+            form.display_order,
+            10
+          ) || 1,
+
+        is_featured:
+          form.is_featured,
+
+        is_active:
+          form.is_active,
       };
 
       if (editingMoment) {
-        const { error: updateError } = await supabase
+        const {
+          error: updateError,
+        } = await supabase
           .from("moments")
           .update(payload)
-          .eq("id", editingMoment.id);
+          .eq(
+            "id",
+            editingMoment.id
+          );
 
         if (updateError) {
           throw new Error(
@@ -321,9 +398,13 @@ export default function MomentsPage() {
           );
         }
 
-        setSuccess("Moment updated successfully.");
+        setSuccess(
+          "Moment updated successfully."
+        );
       } else {
-        const { error: insertError } = await supabase
+        const {
+          error: insertError,
+        } = await supabase
           .from("moments")
           .insert(payload);
 
@@ -333,7 +414,9 @@ export default function MomentsPage() {
           );
         }
 
-        setSuccess("Moment created successfully.");
+        setSuccess(
+          "Moment created successfully."
+        );
       }
 
       await loadData();
@@ -361,15 +444,23 @@ export default function MomentsPage() {
   // TOGGLE ACTIVE
   // =========================================================
 
-  async function toggleActive(moment: Moment) {
+  async function toggleActive(
+    moment: Moment
+  ) {
     setError("");
 
-    const { error: updateError } = await supabase
+    const {
+      error: updateError,
+    } = await supabase
       .from("moments")
       .update({
-        is_active: !moment.is_active,
+        is_active:
+          !moment.is_active,
       })
-      .eq("id", moment.id);
+      .eq(
+        "id",
+        moment.id
+      );
 
     if (updateError) {
       setError(
@@ -385,15 +476,23 @@ export default function MomentsPage() {
   // TOGGLE FEATURED
   // =========================================================
 
-  async function toggleFeatured(moment: Moment) {
+  async function toggleFeatured(
+    moment: Moment
+  ) {
     setError("");
 
-    const { error: updateError } = await supabase
+    const {
+      error: updateError,
+    } = await supabase
       .from("moments")
       .update({
-        is_featured: !moment.is_featured,
+        is_featured:
+          !moment.is_featured,
       })
-      .eq("id", moment.id);
+      .eq(
+        "id",
+        moment.id
+      );
 
     if (updateError) {
       setError(
@@ -409,10 +508,13 @@ export default function MomentsPage() {
   // DELETE
   // =========================================================
 
-  async function deleteMoment(moment: Moment) {
-    const confirmed = window.confirm(
-      `Are you sure you want to delete "${moment.title}"?`
-    );
+  async function deleteMoment(
+    moment: Moment
+  ) {
+    const confirmed =
+      window.confirm(
+        `Are you sure you want to delete "${moment.title}"?`
+      );
 
     if (!confirmed) {
       return;
@@ -420,10 +522,15 @@ export default function MomentsPage() {
 
     setError("");
 
-    const { error: deleteError } = await supabase
+    const {
+      error: deleteError,
+    } = await supabase
       .from("moments")
       .delete()
-      .eq("id", moment.id);
+      .eq(
+        "id",
+        moment.id
+      );
 
     if (deleteError) {
       setError(
@@ -439,12 +546,16 @@ export default function MomentsPage() {
   // FORMAT DATE
   // =========================================================
 
-  function formatDate(date: string | null) {
+  function formatDate(
+    date: string | null
+  ) {
     if (!date) {
       return "No date";
     }
 
-    return new Date(`${date}T00:00:00`).toLocaleDateString(
+    return new Date(
+      `${date}T00:00:00`
+    ).toLocaleDateString(
       "en-IN",
       {
         day: "2-digit",
@@ -462,10 +573,6 @@ export default function MomentsPage() {
     <main className="min-h-screen bg-zinc-950 text-white">
 
       <div className="mx-auto max-w-7xl px-6 py-10">
-
-        {/* ===================================================
-            HEADER
-        =================================================== */}
 
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
 
@@ -495,38 +602,25 @@ export default function MomentsPage() {
 
         </div>
 
-        {/* ===================================================
-            MESSAGES
-        =================================================== */}
-
         {error && (
-
           <div className="mt-6 rounded-xl border border-red-700 bg-red-950/70 px-5 py-4 text-sm text-red-200">
-
-            <strong>Operation failed</strong>
+            <strong>
+              Operation failed
+            </strong>
 
             <p className="mt-1">
               {error}
             </p>
-
           </div>
-
         )}
 
         {success && (
-
           <div className="mt-6 rounded-xl border border-emerald-700 bg-emerald-950/60 px-5 py-4 text-sm text-emerald-200">
             {success}
           </div>
-
         )}
 
-        {/* ===================================================
-            ADD / EDIT FORM
-        =================================================== */}
-
         {showForm && (
-
           <form
             onSubmit={handleSubmit}
             className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900 p-6"
@@ -537,7 +631,9 @@ export default function MomentsPage() {
               <div>
 
                 <p className="text-xs uppercase tracking-[0.25em] text-amber-400">
-                  {editingMoment ? "Edit" : "Create"}
+                  {editingMoment
+                    ? "Edit"
+                    : "Create"}
                 </p>
 
                 <h2 className="mt-1 text-2xl font-bold">
@@ -559,8 +655,6 @@ export default function MomentsPage() {
             </div>
 
             <div className="mt-8 grid gap-6 md:grid-cols-2">
-
-              {/* IMAGE */}
 
               <div className="md:row-span-3">
 
@@ -595,7 +689,9 @@ export default function MomentsPage() {
                 <input
                   type="file"
                   accept="image/*"
-                  onChange={handleImageChange}
+                  onChange={
+                    handleImageChange
+                  }
                   className="mt-4 block w-full cursor-pointer rounded-lg border border-zinc-700 bg-zinc-950 p-3 text-sm text-zinc-400 file:mr-4 file:rounded-md file:border-0 file:bg-amber-400 file:px-4 file:py-2 file:font-semibold file:text-black"
                 />
 
@@ -605,8 +701,6 @@ export default function MomentsPage() {
                 </p>
 
               </div>
-
-              {/* TITLE */}
 
               <div>
 
@@ -620,7 +714,8 @@ export default function MomentsPage() {
                   onChange={(event) =>
                     setForm({
                       ...form,
-                      title: event.target.value,
+                      title:
+                        event.target.value,
                     })
                   }
                   placeholder="Match Winning Shot"
@@ -630,8 +725,6 @@ export default function MomentsPage() {
 
               </div>
 
-              {/* PLAYER */}
-
               <div>
 
                 <label className="text-sm font-medium">
@@ -640,11 +733,14 @@ export default function MomentsPage() {
 
                 <input
                   type="text"
-                  value={form.player_name}
+                  value={
+                    form.player_name
+                  }
                   onChange={(event) =>
                     setForm({
                       ...form,
-                      player_name: event.target.value,
+                      player_name:
+                        event.target.value,
                     })
                   }
                   placeholder="Player Name"
@@ -654,8 +750,6 @@ export default function MomentsPage() {
 
               </div>
 
-              {/* TEAM */}
-
               <div>
 
                 <label className="text-sm font-medium">
@@ -663,11 +757,14 @@ export default function MomentsPage() {
                 </label>
 
                 <select
-                  value={form.team_id}
+                  value={
+                    form.team_id
+                  }
                   onChange={(event) =>
                     setForm({
                       ...form,
-                      team_id: event.target.value,
+                      team_id:
+                        event.target.value,
                     })
                   }
                   className="mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none focus:border-amber-400"
@@ -678,22 +775,20 @@ export default function MomentsPage() {
                     Select Team
                   </option>
 
-                  {teams.map((team) => (
-
-                    <option
-                      key={team.id}
-                      value={team.id}
-                    >
-                      {team.name}
-                    </option>
-
-                  ))}
+                  {teams.map(
+                    (team) => (
+                      <option
+                        key={team.id}
+                        value={team.id}
+                      >
+                        {team.name}
+                      </option>
+                    )
+                  )}
 
                 </select>
 
               </div>
-
-              {/* DATE */}
 
               <div>
 
@@ -703,19 +798,20 @@ export default function MomentsPage() {
 
                 <input
                   type="date"
-                  value={form.moment_date}
+                  value={
+                    form.moment_date
+                  }
                   onChange={(event) =>
                     setForm({
                       ...form,
-                      moment_date: event.target.value,
+                      moment_date:
+                        event.target.value,
                     })
                   }
                   className="mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm text-white outline-none focus:border-amber-400"
                 />
 
               </div>
-
-              {/* DISPLAY ORDER */}
 
               <div>
 
@@ -726,19 +822,20 @@ export default function MomentsPage() {
                 <input
                   type="number"
                   min="1"
-                  value={form.display_order}
+                  value={
+                    form.display_order
+                  }
                   onChange={(event) =>
                     setForm({
                       ...form,
-                      display_order: event.target.value,
+                      display_order:
+                        event.target.value,
                     })
                   }
                   className="mt-2 w-full rounded-lg border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none focus:border-amber-400"
                 />
 
               </div>
-
-              {/* DESCRIPTION */}
 
               <div className="md:col-span-2">
 
@@ -747,11 +844,14 @@ export default function MomentsPage() {
                 </label>
 
                 <textarea
-                  value={form.description}
+                  value={
+                    form.description
+                  }
                   onChange={(event) =>
                     setForm({
                       ...form,
-                      description: event.target.value,
+                      description:
+                        event.target.value,
                     })
                   }
                   placeholder="Describe this memorable moment..."
@@ -761,20 +861,21 @@ export default function MomentsPage() {
 
               </div>
 
-              {/* CHECKBOXES */}
-
               <div className="flex flex-wrap gap-6 md:col-span-2">
 
                 <label className="flex cursor-pointer items-center gap-3 text-sm">
 
                   <input
                     type="checkbox"
-                    checked={form.is_featured}
+                    checked={
+                      form.is_featured
+                    }
                     onChange={(event) =>
                       setForm({
                         ...form,
                         is_featured:
-                          event.target.checked,
+                          event.target
+                            .checked,
                       })
                     }
                     className="h-4 w-4 accent-amber-400"
@@ -788,12 +889,15 @@ export default function MomentsPage() {
 
                   <input
                     type="checkbox"
-                    checked={form.is_active}
+                    checked={
+                      form.is_active
+                    }
                     onChange={(event) =>
                       setForm({
                         ...form,
                         is_active:
-                          event.target.checked,
+                          event.target
+                            .checked,
                       })
                     }
                     className="h-4 w-4 accent-amber-400"
@@ -806,8 +910,6 @@ export default function MomentsPage() {
               </div>
 
             </div>
-
-            {/* FORM ACTIONS */}
 
             <div className="mt-8 flex gap-3 border-t border-zinc-800 pt-6">
 
@@ -835,12 +937,7 @@ export default function MomentsPage() {
             </div>
 
           </form>
-
         )}
-
-        {/* ===================================================
-            MOMENTS LIST
-        =================================================== */}
 
         <div className="mt-8">
 
@@ -876,152 +973,172 @@ export default function MomentsPage() {
 
             <div className="space-y-5">
 
-              {moments.map((moment) => (
+              {moments.map(
+                (moment) => (
 
-                <div
-                  key={moment.id}
-                  className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900"
-                >
+                  <div
+                    key={moment.id}
+                    className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900"
+                  >
 
-                  <div className="grid md:grid-cols-[220px_1fr]">
+                    <div className="grid md:grid-cols-[220px_1fr]">
 
-                    {/* IMAGE */}
+                      <div className="aspect-video bg-zinc-800 md:aspect-square">
 
-                    <div className="aspect-video bg-zinc-800 md:aspect-square">
+                        {moment.image_url ? (
 
-                      {moment.image_url ? (
-
-                        <img
-                          src={moment.image_url}
-                          alt={moment.title}
-                          className="h-full w-full object-cover"
-                        />
-
-                      ) : (
-
-                        <div className="flex h-full items-center justify-center text-zinc-600">
-                          No Image
-                        </div>
-
-                      )}
-
-                    </div>
-
-                    {/* DETAILS */}
-
-                    <div className="p-6">
-
-                      <div className="flex flex-wrap items-center gap-2">
-
-                        <span className="rounded-full bg-zinc-800 px-3 py-1 text-xs">
-                          Order {moment.display_order}
-                        </span>
-
-                        {moment.is_active ? (
-
-                          <span className="rounded-full bg-emerald-950 px-3 py-1 text-xs text-emerald-400">
-                            Active
-                          </span>
+                          <img
+                            src={
+                              moment.image_url
+                            }
+                            alt={
+                              moment.title
+                            }
+                            className="h-full w-full object-cover"
+                          />
 
                         ) : (
 
-                          <span className="rounded-full bg-red-950 px-3 py-1 text-xs text-red-400">
-                            Inactive
-                          </span>
-
-                        )}
-
-                        {moment.is_featured && (
-
-                          <span className="rounded-full bg-amber-950 px-3 py-1 text-xs text-amber-400">
-                            Featured
-                          </span>
+                          <div className="flex h-full items-center justify-center text-zinc-600">
+                            No Image
+                          </div>
 
                         )}
 
                       </div>
 
-                      <h2 className="mt-4 text-2xl font-bold">
-                        {moment.title}
-                      </h2>
+                      <div className="p-6">
 
-                      <div className="mt-2 flex flex-wrap gap-4 text-sm">
+                        <div className="flex flex-wrap items-center gap-2">
 
-                        <span className="text-amber-400">
-                          {moment.player_name}
-                        </span>
-
-                        {moment.teams?.name && (
-
-                          <span className="text-zinc-400">
-                            {moment.teams.name}
+                          <span className="rounded-full bg-zinc-800 px-3 py-1 text-xs">
+                            Order{" "}
+                            {
+                              moment.display_order
+                            }
                           </span>
 
-                        )}
+                          {moment.is_active ? (
 
-                        <span className="text-zinc-500">
-                          {formatDate(
-                            moment.moment_date
+                            <span className="rounded-full bg-emerald-950 px-3 py-1 text-xs text-emerald-400">
+                              Active
+                            </span>
+
+                          ) : (
+
+                            <span className="rounded-full bg-red-950 px-3 py-1 text-xs text-red-400">
+                              Inactive
+                            </span>
+
                           )}
-                        </span>
 
-                      </div>
+                          {moment.is_featured && (
 
-                      {moment.description && (
+                            <span className="rounded-full bg-amber-950 px-3 py-1 text-xs text-amber-400">
+                              Featured
+                            </span>
 
-                        <p className="mt-4 max-w-3xl text-sm leading-6 text-zinc-400">
-                          {moment.description}
-                        </p>
+                          )}
 
-                      )}
+                        </div>
 
-                      {/* ACTIONS */}
-
-                      <div className="mt-6 flex flex-wrap gap-3">
-
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openEditForm(moment)
+                        <h2 className="mt-4 text-2xl font-bold">
+                          {
+                            moment.title
                           }
-                          className="rounded-lg border border-zinc-700 px-4 py-2 text-sm transition hover:border-amber-400 hover:text-amber-400"
-                        >
-                          Edit
-                        </button>
+                        </h2>
 
-                        <button
-                          type="button"
-                          onClick={() =>
-                            toggleActive(moment)
-                          }
-                          className="rounded-lg border border-zinc-700 px-4 py-2 text-sm transition hover:border-amber-400 hover:text-amber-400"
-                        >
-                          {moment.is_active
-                            ? "Deactivate"
-                            : "Activate"}
-                        </button>
+                        <div className="mt-2 flex flex-wrap gap-4 text-sm">
 
-                        <button
-                          type="button"
-                          onClick={() =>
-                            toggleFeatured(moment)
-                          }
-                          className="rounded-lg border border-zinc-700 px-4 py-2 text-sm transition hover:border-amber-400 hover:text-amber-400"
-                        >
-                          {moment.is_featured
-                            ? "Unfeature"
-                            : "Feature"}
-                        </button>
+                          <span className="text-amber-400">
+                            {
+                              moment.player_name
+                            }
+                          </span>
 
-                        <button
-                          type="button"
-                          onClick={() =>
-                            deleteMoment(moment)
-                          }
-                          className="rounded-lg border border-red-800 px-4 py-2 text-sm text-red-400 transition hover:bg-red-950"
-                        >
-                          Delete
-                        </button>
+                          {moment.teams?.[0]?.name && (
+
+                            <span className="text-zinc-400">
+                              {
+                                moment.teams[0].name
+                              }
+                            </span>
+
+                          )}
+
+                          <span className="text-zinc-500">
+                            {formatDate(
+                              moment.moment_date
+                            )}
+                          </span>
+
+                        </div>
+
+                        {moment.description && (
+
+                          <p className="mt-4 max-w-3xl text-sm leading-6 text-zinc-400">
+                            {
+                              moment.description
+                            }
+                          </p>
+
+                        )}
+
+                        <div className="mt-6 flex flex-wrap gap-3">
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              openEditForm(
+                                moment
+                              )
+                            }
+                            className="rounded-lg border border-zinc-700 px-4 py-2 text-sm transition hover:border-amber-400 hover:text-amber-400"
+                          >
+                            Edit
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              toggleActive(
+                                moment
+                              )
+                            }
+                            className="rounded-lg border border-zinc-700 px-4 py-2 text-sm transition hover:border-amber-400 hover:text-amber-400"
+                          >
+                            {moment.is_active
+                              ? "Deactivate"
+                              : "Activate"}
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              toggleFeatured(
+                                moment
+                              )
+                            }
+                            className="rounded-lg border border-zinc-700 px-4 py-2 text-sm transition hover:border-amber-400 hover:text-amber-400"
+                          >
+                            {moment.is_featured
+                              ? "Unfeature"
+                              : "Feature"}
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              deleteMoment(
+                                moment
+                              )
+                            }
+                            className="rounded-lg border border-red-800 px-4 py-2 text-sm text-red-400 transition hover:bg-red-950"
+                          >
+                            Delete
+                          </button>
+
+                        </div>
 
                       </div>
 
@@ -1029,9 +1146,8 @@ export default function MomentsPage() {
 
                   </div>
 
-                </div>
-
-              ))}
+                )
+              )}
 
             </div>
 

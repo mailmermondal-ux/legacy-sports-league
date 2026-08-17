@@ -167,13 +167,9 @@ export default async function HomePage() {
 
       {/* =====================================================
           HERO
-          
-          Header is sticky and 80px tall.
-          Pull hero upward so it sits visually underneath
-          the header.
       ===================================================== */}
 
-      <div className="-mt-20">
+      <div>
         <HeroSlider
           slides={heroSlides ?? []}
         />
@@ -200,15 +196,14 @@ export default async function HomePage() {
 
           </div>
 
-
           <p className="mx-auto mt-3 max-w-xl text-center text-sm text-zinc-400">
             Three teams. One league. Countless memories.
           </p>
 
-
           <div className="mt-10 grid gap-5 md:grid-cols-3">
 
-            {!teams || teams.length === 0 ? (
+            {!teams ||
+            teams.length === 0 ? (
 
               <div className="col-span-full rounded-xl border border-dashed border-zinc-700 p-10 text-center">
 
@@ -242,8 +237,6 @@ export default async function HomePage() {
                   }}
                 >
 
-                  {/* TEAM IMAGE */}
-
                   <div className="relative aspect-square overflow-hidden bg-zinc-800">
 
                     {team.image_url ? (
@@ -273,35 +266,37 @@ export default async function HomePage() {
 
                     )}
 
-
-                    <div className="
-                      absolute
-                      inset-0
-                      bg-gradient-to-t
-                      from-black/90
-                      via-black/20
-                      to-transparent
-                    " />
-
+                    <div
+                      className="
+                        absolute
+                        inset-0
+                        bg-gradient-to-t
+                        from-black/90
+                        via-black/20
+                        to-transparent
+                      "
+                    />
 
                     {team.logo_url && (
 
-                      <div className="
-                        absolute
-                        bottom-4
-                        left-4
-                        flex
-                        h-20
-                        w-20
-                        items-center
-                        justify-center
-                        rounded-full
-                        border
-                        border-white/20
-                        bg-black/70
-                        p-2
-                        backdrop-blur
-                      ">
+                      <div
+                        className="
+                          absolute
+                          bottom-4
+                          left-4
+                          flex
+                          h-20
+                          w-20
+                          items-center
+                          justify-center
+                          rounded-full
+                          border
+                          border-white/20
+                          bg-black/70
+                          p-2
+                          backdrop-blur
+                        "
+                      >
 
                         <img
                           src={team.logo_url}
@@ -314,9 +309,6 @@ export default async function HomePage() {
                     )}
 
                   </div>
-
-
-                  {/* TEAM DETAILS */}
 
                   <div className="border-t border-zinc-800 p-5 text-center">
 
@@ -365,27 +357,26 @@ export default async function HomePage() {
 
           <div>
 
-            <p className="
-              text-xs
-              font-bold
-              uppercase
-              tracking-[0.25em]
-              text-amber-600
-            ">
+            <p
+              className="
+                text-xs
+                font-bold
+                uppercase
+                tracking-[0.25em]
+                text-amber-600
+              "
+            >
               The memories
             </p>
-
 
             <h2 className="mt-3 text-3xl font-black uppercase">
               Moment of the Day
             </h2>
 
-
             <p className="mt-4 text-sm leading-6 text-zinc-600">
               Celebrating the plays that define the game and
               the moments that stay with us forever.
             </p>
-
 
             <Link
               href="/moments"
@@ -409,26 +400,30 @@ export default async function HomePage() {
 
           </div>
 
+          <div
+            className="
+              grid
+              gap-4
+              sm:grid-cols-2
+              lg:grid-cols-4
+            "
+          >
 
-          <div className="
-            grid
-            gap-4
-            sm:grid-cols-2
-            lg:grid-cols-4
-          ">
+            {!moments ||
+            moments.length === 0 ? (
 
-            {!moments || moments.length === 0 ? (
-
-              <div className="
-                col-span-full
-                flex
-                min-h-60
-                items-center
-                justify-center
-                border
-                border-dashed
-                border-zinc-300
-              ">
+              <div
+                className="
+                  col-span-full
+                  flex
+                  min-h-60
+                  items-center
+                  justify-center
+                  border
+                  border-dashed
+                  border-zinc-300
+                "
+              >
 
                 <p className="text-sm text-zinc-500">
                   No moments available yet.
@@ -446,12 +441,14 @@ export default async function HomePage() {
                   className="group"
                 >
 
-                  <div className="
-                    relative
-                    aspect-square
-                    overflow-hidden
-                    bg-zinc-200
-                  ">
+                  <div
+                    className="
+                      relative
+                      aspect-square
+                      overflow-hidden
+                      bg-zinc-200
+                    "
+                  >
 
                     {moment.image_url ? (
 
@@ -474,18 +471,22 @@ export default async function HomePage() {
 
                     ) : (
 
-                      <div className="
-                        flex
-                        h-full
-                        items-center
-                        justify-center
-                      ">
+                      <div
+                        className="
+                          flex
+                          h-full
+                          items-center
+                          justify-center
+                        "
+                      >
 
-                        <span className="
-                          text-sm
-                          font-semibold
-                          text-zinc-400
-                        ">
+                        <span
+                          className="
+                            text-sm
+                            font-semibold
+                            text-zinc-400
+                          "
+                        >
                           No Image
                         </span>
 
@@ -493,42 +494,42 @@ export default async function HomePage() {
 
                     )}
 
-
-                    <div className="
-                      absolute
-                      inset-0
-                      bg-gradient-to-t
-                      from-black/70
-                      via-transparent
-                      to-transparent
-                      opacity-0
-                      transition
-                      group-hover:opacity-100
-                    " />
+                    <div
+                      className="
+                        absolute
+                        inset-0
+                        bg-gradient-to-t
+                        from-black/70
+                        via-transparent
+                        to-transparent
+                        opacity-0
+                        transition
+                        group-hover:opacity-100
+                      "
+                    />
 
                   </div>
-
 
                   <h3 className="mt-3 text-sm font-bold uppercase">
                     {moment.player_name}
                   </h3>
 
-
                   <p className="text-xs text-zinc-500">
                     {moment.title}
                   </p>
 
+                  {moment.teams?.[0]?.name && (
 
-                  {moment.teams?.name && (
-
-                    <p className="
-                      mt-1
-                      text-[10px]
-                      uppercase
-                      tracking-wider
-                      text-amber-600
-                    ">
-                      {moment.teams.name}
+                    <p
+                      className="
+                        mt-1
+                        text-[10px]
+                        uppercase
+                        tracking-wider
+                        text-amber-600
+                      "
+                    >
+                      {moment.teams[0].name}
                     </p>
 
                   )}
@@ -550,45 +551,48 @@ export default async function HomePage() {
           AUCTION HIGHLIGHTS
       ===================================================== */}
 
-      <section className="
-        border-t
-        border-zinc-800
-        bg-zinc-950
-        px-6
-        py-20
-      ">
+      <section
+        className="
+          border-t
+          border-zinc-800
+          bg-zinc-950
+          px-6
+          py-20
+        "
+      >
 
-        <div className="
-          mx-auto
-          grid
-          max-w-7xl
-          gap-10
-          lg:grid-cols-[300px_1fr]
-        ">
+        <div
+          className="
+            mx-auto
+            grid
+            max-w-7xl
+            gap-10
+            lg:grid-cols-[300px_1fr]
+          "
+        >
 
           <div>
 
-            <p className="
-              text-xs
-              font-bold
-              uppercase
-              tracking-[0.25em]
-              text-amber-400
-            ">
+            <p
+              className="
+                text-xs
+                font-bold
+                uppercase
+                tracking-[0.25em]
+                text-amber-400
+              "
+            >
               The competition
             </p>
-
 
             <h2 className="mt-3 text-3xl font-black uppercase">
               Auction Highlights
             </h2>
 
-
             <p className="mt-4 text-sm leading-6 text-zinc-400">
               Relive the biggest moments from our seasonal
               player auctions.
             </p>
-
 
             <Link
               href="/auctions"
@@ -612,33 +616,36 @@ export default async function HomePage() {
 
           </div>
 
-
           <div className="grid gap-5 md:grid-cols-3">
 
-            {!auctions || auctions.length === 0 ? (
+            {!auctions ||
+            auctions.length === 0 ? (
 
-              <div className="
-                col-span-full
-                flex
-                min-h-[260px]
-                items-center
-                justify-center
-                border
-                border-dashed
-                border-zinc-800
-                bg-zinc-900
-              ">
+              <div
+                className="
+                  col-span-full
+                  flex
+                  min-h-[260px]
+                  items-center
+                  justify-center
+                  border
+                  border-dashed
+                  border-zinc-800
+                  bg-zinc-900
+                "
+              >
 
                 <div className="text-center">
 
-                  <p className="
-                    text-sm
-                    font-semibold
-                    text-zinc-500
-                  ">
+                  <p
+                    className="
+                      text-sm
+                      font-semibold
+                      text-zinc-500
+                    "
+                  >
                     No auction highlights yet.
                   </p>
-
 
                   <p className="mt-2 text-xs text-zinc-600">
                     Add an auction from the admin panel.
@@ -667,12 +674,14 @@ export default async function HomePage() {
                   "
                 >
 
-                  <div className="
-                    relative
-                    aspect-video
-                    overflow-hidden
-                    bg-zinc-800
-                  ">
+                  <div
+                    className="
+                      relative
+                      aspect-video
+                      overflow-hidden
+                      bg-zinc-800
+                    "
+                  >
 
                     {auction.player_image_url ? (
 
@@ -695,19 +704,23 @@ export default async function HomePage() {
 
                     ) : (
 
-                      <div className="
-                        flex
-                        h-full
-                        items-center
-                        justify-center
-                      ">
+                      <div
+                        className="
+                          flex
+                          h-full
+                          items-center
+                          justify-center
+                        "
+                      >
 
-                        <span className="
-                          text-3xl
-                          font-black
-                          uppercase
-                          text-zinc-700
-                        ">
+                        <span
+                          className="
+                            text-3xl
+                            font-black
+                            uppercase
+                            text-zinc-700
+                          "
+                        >
                           Auction
                         </span>
 
@@ -715,33 +728,35 @@ export default async function HomePage() {
 
                     )}
 
-
-                    <div className="
-                      absolute
-                      inset-0
-                      bg-gradient-to-t
-                      from-black/80
-                      via-transparent
-                      to-transparent
-                    " />
-
+                    <div
+                      className="
+                        absolute
+                        inset-0
+                        bg-gradient-to-t
+                        from-black/80
+                        via-transparent
+                        to-transparent
+                      "
+                    />
 
                     {auction.is_featured && (
 
-                      <div className="
-                        absolute
-                        left-3
-                        top-3
-                        rounded-full
-                        bg-amber-400
-                        px-3
-                        py-1
-                        text-[10px]
-                        font-bold
-                        uppercase
-                        tracking-wider
-                        text-black
-                      ">
+                      <div
+                        className="
+                          absolute
+                          left-3
+                          top-3
+                          rounded-full
+                          bg-amber-400
+                          px-3
+                          py-1
+                          text-[10px]
+                          font-bold
+                          uppercase
+                          tracking-wider
+                          text-black
+                        "
+                      >
                         Featured
                       </div>
 
@@ -749,34 +764,35 @@ export default async function HomePage() {
 
                   </div>
 
-
                   <div className="p-5">
 
                     {auction.season && (
 
-                      <p className="
-                        text-[10px]
-                        font-bold
-                        uppercase
-                        tracking-[0.2em]
-                        text-amber-400
-                      ">
+                      <p
+                        className="
+                          text-[10px]
+                          font-bold
+                          uppercase
+                          tracking-[0.2em]
+                          text-amber-400
+                        "
+                      >
                         {auction.season}
                       </p>
 
                     )}
 
-
-                    <h3 className="
-                      mt-2
-                      text-lg
-                      font-bold
-                      uppercase
-                    ">
+                    <h3
+                      className="
+                        mt-2
+                        text-lg
+                        font-bold
+                        uppercase
+                      "
+                    >
                       {auction.title ||
                         "Auction Highlight"}
                     </h3>
-
 
                     {auction.player_name && (
 
@@ -786,16 +802,17 @@ export default async function HomePage() {
 
                     )}
 
-
                     {auction.auction_date && (
 
-                      <p className="
-                        mt-2
-                        text-[10px]
-                        uppercase
-                        tracking-wider
-                        text-zinc-600
-                      ">
+                      <p
+                        className="
+                          mt-2
+                          text-[10px]
+                          uppercase
+                          tracking-wider
+                          text-zinc-600
+                        "
+                      >
                         {new Date(
                           `${auction.auction_date}T00:00:00`
                         ).toLocaleDateString(
@@ -810,53 +827,60 @@ export default async function HomePage() {
 
                     )}
 
-
                     {auction.bid_amount !== null &&
                       auction.bid_amount !== undefined && (
 
-                        <div className="
-                          mt-4
-                          border-t
-                          border-zinc-800
-                          pt-4
-                        ">
+                        <div
+                          className="
+                            mt-4
+                            border-t
+                            border-zinc-800
+                            pt-4
+                          "
+                        >
 
-                          <p className="
-                            text-[10px]
-                            uppercase
-                            tracking-widest
-                            text-zinc-500
-                          ">
+                          <p
+                            className="
+                              text-[10px]
+                              uppercase
+                              tracking-widest
+                              text-zinc-500
+                            "
+                          >
                             Winning Bid
                           </p>
 
-
-                          <p className="
-                            mt-1
-                            text-xl
-                            font-black
-                            text-white
-                          ">
+                          <p
+                            className="
+                              mt-1
+                              text-xl
+                              font-black
+                              text-white
+                            "
+                          >
                             ₹
                             {Number(
                               auction.bid_amount
-                            ).toLocaleString("en-IN")}
+                            ).toLocaleString(
+                              "en-IN"
+                            )}
                           </p>
 
                         </div>
 
                       )}
 
-
                     {auction.description && (
 
-                      <p className="
-                        mt-3
-                        line-clamp-2
-                        text-xs
-                        leading-5
-                        text-zinc-500
-                      ">
+                      <p
+                        className="
+                          mt-3
+                          line-clamp-2
+                          text-xs
+                          leading-5
+                          text-zinc-500
+                        "
+                      >
                         {auction.description}
                       </p>
 
@@ -881,21 +905,25 @@ export default async function HomePage() {
           FEATURES
       ===================================================== */}
 
-      <section className="
-        border-y
-        border-zinc-800
-        bg-zinc-900
-        px-6
-        py-8
-      ">
+      <section
+        className="
+          border-y
+          border-zinc-800
+          bg-zinc-900
+          px-6
+          py-8
+        "
+      >
 
-        <div className="
-          mx-auto
-          grid
-          max-w-7xl
-          gap-8
-          md:grid-cols-4
-        ">
+        <div
+          className="
+            mx-auto
+            grid
+            max-w-7xl
+            gap-8
+            md:grid-cols-4
+          "
+        >
 
           {[
             ["11 Players", "Per Team On Field"],
@@ -913,11 +941,9 @@ export default async function HomePage() {
                 ◈
               </div>
 
-
               <h3 className="mt-2 text-sm font-bold">
                 {title}
               </h3>
-
 
               <p className="mt-1 text-xs text-zinc-500">
                 {text}
